@@ -40,6 +40,19 @@ jobs:
       - name: Test
         run: cargo test --workspace
 
+  cli-audit:
+    name: CLI - Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+      - name: Audit dependencies
+        uses: rustsec/audit-check@v2.0.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
   cli-build:
     name: CLI - Build (${{ matrix.os }})
     # Release binaries are only needed for the master-branch release job;
