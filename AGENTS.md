@@ -2,8 +2,6 @@
 
 Guide for coding agents working in this repository.
 
-## Project
-
 `transcribers` is a Rust CLI that extracts transcripts from video/audio
 files, locally. Pipeline:
 
@@ -91,10 +89,16 @@ relicense or add copyleft-incompatible deps without discussing.
   behaviour changes; keep the landing page demo output in sync with real
   CLI output.
 
-## CI (`.github/workflows/ci.yaml`)
+## CI
 
 Jobs: `cli-build` (matrix macos/ubuntu/windows; fmt+clippy+test gated to
 the ubuntu leg, then release build + artifact), `release` (pushes to
 `master` delete and recreate the `latest` GitHub release from README
 notes), `landing-build`/`landing-deploy` (GitHub Pages from
 `packages/landing`, base path `/transcribers/`).
+
+## Validation
+
+`cargo test --workspace` + `cargo clippy --workspace --all-targets` +
+`cargo fmt --all -- --check` clean; `./examples/examples.sh` smoke-runs the
+batch pipeline.

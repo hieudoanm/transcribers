@@ -2,6 +2,15 @@
 
 Resolves whisper model names/paths and downloads missing models.
 
+## Commands
+
+```bash
+cargo build -p transcribers-models
+cargo test -p transcribers-models
+```
+
+## Conventions
+
 - Lib name is `models`; package is `transcribers-models`.
 - Public API: `KNOWN_MODELS`, `normalize_model_name`, `model_path`.
 - Model dir precedence: `$TRANSCRIBERS_MODEL_DIR` →
@@ -13,3 +22,7 @@ Resolves whisper model names/paths and downloads missing models.
 - Downloads use `curl -fSL -C -` to a `.part` file, then verify
   size > 0 and `ggml` magic before rename — do not skip validation.
 - No dependencies; errors are `String`s.
+
+## Validation
+
+`cargo test -p transcribers-models` clean; model download path verified with `TRANSCRIBERS_MODEL_DIR`.

@@ -2,7 +2,7 @@
 
 Rules for working in `assets/`.
 
-## Sources of truth
+## Structure
 
 - `branding/svg/*.svg` are the canonical logo/OG sources. `branding/png/`
   is generated output — never edit PNGs directly.
@@ -10,16 +10,17 @@ Rules for working in `assets/`.
   `demo/svg/terminal.svg` is its static final frame. `demo/png/` and
   `demo/gif/` are generated.
 
-## After editing an SVG
+## Commands
 
-1. Run `assets/svg-to-png.sh` (requires `rsvg-convert`) to regenerate the
-   sibling `png/` outputs.
-2. If the SVG feeds the landing page (`branding/*`), run
-   `assets/sync-assets.sh` to update `packages/landing/public/`.
-3. `demo.gif` has no in-repo generator — flag to the user that it needs
-   regeneration when `demo.svg` changes.
+```bash
+./assets/svg-to-png.sh            # regenerate PNGs (requires rsvg-convert)
+./assets/sync-assets.sh           # copy branding into packages/landing/public/
+```
 
-## Content rules
+`demo.gif` has no in-repo generator — flag to the user that it needs
+regeneration when `demo.svg` changes.
+
+## Conventions
 
 - Terminal/demo text must match real `transcribers` behaviour:
   - Commands use flags: `transcribers --file video.mp4`,
@@ -32,3 +33,8 @@ Rules for working in `assets/`.
   window, `#ff8a5c` prompt, `#7dd3a8` success, mono font stack.
 - `og.svg` is 1280x640 (2:1); `logo.svg`/favicon mark is 360x360 centered on
   a 512x512 canvas with the 32x32 grid and 18px effective stroke.
+
+## Validation
+
+Regenerated PNGs committed alongside the SVG change; landing assets in sync
+after `sync-assets.sh`.

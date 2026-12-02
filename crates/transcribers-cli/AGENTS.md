@@ -2,6 +2,16 @@
 
 The `transcribers` binary crate (package `transcribers-cli`, bin `transcribers`).
 
+## Commands
+
+```bash
+cargo build -p transcribers-cli
+cargo test -p transcribers-cli
+transcribers --version   # "transcribers <ver> (build <ts>)" — install scripts parse it
+```
+
+## Conventions
+
 - CLI parsing is `clap` derive (`Cli` in `src/main.rs`); keep flag names,
   defaults and doc comments in sync with `docs/usage.md`, `README.md`, and
   the landing page demo.
@@ -20,7 +30,7 @@ The `transcribers` binary crate (package `transcribers-cli`, bin `transcribers`)
 - `src/mcp.rs` must keep delegating to the `transcribers` binary — never
   reimplement transcription logic there.
 - `src/serve.rs` is the HTTP API (`transcribers serve`): axum, `POST
-  /transcribe` multipart (`file` or `url` + optional param fields). It
+/transcribe` multipart (`file` or `url` + optional param fields). It
   shares `Job`/`transcribe_text`/`download_media` with `real_main` — route
   all transcription through those, never duplicate pipeline logic.
   Transcription runs in `spawn_blocking`; each request gets its own
@@ -29,3 +39,7 @@ The `transcribers` binary crate (package `transcribers-cli`, bin `transcribers`)
   `transcribers <ver> (build <ts>)` — do not break it (install scripts parse it).
 - Post-parse validation exits via `Cli::command().error(...)`; keep exit
   code 2 for usage errors and 1 for runtime errors.
+
+## Validation
+
+`cargo test -p transcribers-cli` clean; `--help` output matches `docs/usage.md`.

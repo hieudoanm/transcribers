@@ -3,6 +3,15 @@
 In-process whisper.cpp transcription via `whisper-rs` (statically linked at
 build time; needs `cmake` + C++ toolchain).
 
+## Commands
+
+```bash
+cargo build -p transcribers-whisper
+cargo test -p transcribers-whisper   # needs cmake + C++ toolchain
+```
+
+## Conventions
+
 - Lib name is `whisper`; package is `transcribers-whisper`.
 - Public API: `Format::{parse, extension}`, `Segment`, `Transcript`,
   `TranscribeOptions`, `validate_language`,
@@ -22,3 +31,7 @@ build time; needs `cmake` + C++ toolchain).
 - Language `"auto"` must map to `set_language(None)`; `validate_language`
   runs before any model download in the CLI.
 - Errors are `String`s.
+
+## Validation
+
+`cargo test -p transcribers-whisper` clean; render tests in `tests/render.rs` pass.

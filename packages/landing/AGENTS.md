@@ -42,3 +42,7 @@ pnpm run lint
   code/commands, real CLI output in demos.
 - Terminal output must reflect real `transcribers` output — regenerate it if the
   CLI output format changes.
+
+## Validation
+
+`pnpm typecheck` + `pnpm lint` + `pnpm build` (static export → `out/`).

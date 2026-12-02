@@ -3,6 +3,15 @@
 Single-purpose crate: ffmpeg/ffprobe wrappers for audio extraction,
 probing, and conversion.
 
+## Commands
+
+```bash
+cargo build -p transcribers-ffmpeg
+cargo test -p transcribers-ffmpeg
+```
+
+## Conventions
+
 - Lib name is `ffmpeg`; package is `transcribers-ffmpeg`.
 - Public API: `ExtractOptions`, `extract_audio`, `extract_audio_with`,
   `has_audio_stream`, `AudioFormat`, `convert_audio`.
@@ -15,3 +24,7 @@ probing, and conversion.
 - Keep `-ss` before `-i` (input seeking) and `-t` after it; tests assert
   this ordering.
 - Zero dependencies; errors are `String`s; shell out via `Command` only.
+
+## Validation
+
+`cargo test -p transcribers-ffmpeg` clean; `WHISPER_ARGS` unchanged.
