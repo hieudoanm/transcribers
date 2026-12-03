@@ -35,8 +35,8 @@ pnpm run lint
 - `basePath`/`assetPrefix` are `/transcribers` in production builds; `next/link`
   and metadata get it automatically, raw `<img src>` paths must include it (see
   the `LOGO` constant in `layout.tsx`).
-- Theme is light-only via `data-theme="transcribers"` on `<html>`; accent
-  colours differ per repo but every theme is light.
+- Themes are `transcribers-light`/`transcribers-dark` (dark default) via
+  `data-theme` on `<html>`.
 - Fonts: Inter via `next/font`; mono stack for terminal/code only.
 - Design follows the "AI unslop" rules: no filler badges, monospace only for
   code/commands, real CLI output in demos.
