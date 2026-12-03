@@ -4,7 +4,7 @@ import type { FC } from 'react';
 import { PiMoon, PiSun } from 'react-icons/pi';
 
 export const THEME_STORAGE_KEY = 'transcribers-theme';
-export const LIGHT_THEME = 'transcribers';
+export const LIGHT_THEME = 'transcribers-light';
 export const DARK_THEME = 'transcribers-dark';
 
 const toggleTheme = () => {
