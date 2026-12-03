@@ -13,7 +13,7 @@ const GITHUB = 'https://github.com/hieudoanm/transcribers';
 const BASE = process.env.NODE_ENV === 'production' ? '/transcribers' : '';
 const LOGO =
   process.env.NODE_ENV === 'production'
-    ? '/transcribers/favicon.svg'
+    ? '/transcribers/logo.svg'
     : '/favicon.svg';
 
 const NAV_LINKS = [
