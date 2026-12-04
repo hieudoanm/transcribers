@@ -38,3 +38,9 @@ regeneration when `demo.svg` changes.
 
 Regenerated PNGs committed alongside the SVG change; landing assets in sync
 after `sync-assets.sh`.
+
+## Brand mark
+
+- The logo/favicon glyph must come from a **`react-icons/pi` (Phosphor) icon
+  SVG** — the same icon set the landing page uses — not a hand-drawn path.
+  Keep the existing background/stroke styling when swapping glyphs.
